@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fast_bemt"
+version = "0.1.0"
+description = "High-performance vectorized and differentiable oblique-inflow BEMT solver"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "numpy>=1.22",
+    "scipy>=1.10",
+]
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.package-dir]
+"" = "python"
+
+[tool.setuptools.packages.find]
+where = ["python"]
+include = ["fast_bemt*"]
+
+[tool.setuptools.package-data]
+"*" = ["*.pyd", "*.so", "*.dylib", "*.dll", "*.pyi", "py.typed"]
